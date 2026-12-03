@@ -1,6 +1,6 @@
 # Natas 1 → 2
 
-- **Vulnerability:** Client-Side Control Bypass and Information Disclosure
+- **Vulnerability:** Client-Side Enforcement of Server-Side Security (CWE-602) / Information Disclosure (CWE-615), under OWASP A05:2021 Security Misconfiguration.
 - **Difficulty:** Easy
 - **Tools:** Browser DevTools
 
