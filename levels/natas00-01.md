@@ -1,34 +1,34 @@
 # Natas 0 → 1
 
-**Vulnerability:** [vulnerability name]
-**Difficulty:** [Easy / Medium / Hard]
-**Tools:** [tools used]
+- **Vulnerability:** Information Disclosure (credentials exposed in client-side HTML comment)
+- **Difficulty:** Easy
+- **Tools:** Browser DevTools
 
 ## Description
-[1-2 sentences: what the level page shows.]
+The level shows a plain page stating that the password for the next level is on this page. There is no visible link, form, or input.
 
 ## Analysis
-[What you noticed and why it looked suspicious.]
+The password is not visible in the rendered page, so it must exist in the page source. Anything the server sends to the browser can be read by the user, including HTML comments, which are not displayed but are still delivered.
 
 ## Exploitation
-1. [Short step]
-2. [Short step]
-3. [Result]
+1. Open the level page in the browser and log in with the credentials provided by OverTheWire.
+2. Open DevTools (`F12`) and go to the **Elements** tab.
+3. Expand the `<body>` tag and read the HTML comment inside it. It contains the password for the next level.
 
-```bash
-# Key command or payload
-curl -u natas0:[REDACTED] http://natas0.natas.labs.overthewire.org/
+```html
+<!-- The password for natas1 is [REDACTED] -->
 ```
 
 ## Screenshot
-![natas0-1](../assets/screenshots/natas00-01-page.png)
+![Natas 0 HTML comment in DevTools](../assets/screenshots/natas00-01-page.png)
 
 ## Root Cause & Mitigation
-- **Cause:** [why this vulnerability exists]
-- **Fix:** [how to fix it in a real application]
+- **Cause:** A credential was placed in an HTML comment. Comments are sent to every visitor, so hiding data there provides no protection.
+- **Fix:** Never store secrets, credentials, or internal notes in client-side code. Keep them on the server, and strip comments from production HTML.
 
 ## References
-- [Related OWASP / CWE entry]
+- [CWE-615: Inclusion of Sensitive Information in Source Code Comments](https://cwe.mitre.org/data/definitions/615.html)
+- [OWASP Top 10 A05:2021 Security Misconfiguration](https://owasp.org/Top10/A05_2021-Security_Misconfiguration/)
 
 ---
 [All levels](../README.md) · [Next ➡](natas01-02.md)
