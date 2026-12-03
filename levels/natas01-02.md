@@ -1,34 +1,35 @@
 # Natas 1 → 2
 
-**Vulnerability:** [vulnerability name]
-**Difficulty:** [Easy / Medium / Hard]
-**Tools:** [tools used]
+- **Vulnerability:** Client-Side Control Bypass and Information Disclosure
+- **Difficulty:** Easy
+- **Tools:** Browser DevTools
 
 ## Description
-[1-2 sentences: what the level page shows.]
+The level page states that the password is on the page, but that right-clicking is blocked. The page shows no visible link, form, or input.
 
 ## Analysis
-[What you noticed and why it looked suspicious.]
+The right-click restriction is enforced by JavaScript running in the browser. Anything that runs on the client can be bypassed, because the user controls the browser. The block only hides the context menu. It does not stop the browser from receiving or displaying the page source, so the password is still delivered to every visitor.
 
 ## Exploitation
-1. [Short step]
-2. [Short step]
-3. [Result]
+1. Open the level page and log in with the credentials provided by OverTheWire.
+2. Right-click on the page and choose **Inspect** to open DevTools. The same result is available with `F12` or `Ctrl+U` (View Source).
+3. In the **Elements** tab, expand the `<body>` tag and read the HTML comment inside it. It contains the password for the next level.
 
-```bash
-# Key command or payload
-curl -u natas1:[REDACTED] http://natas1.natas.labs.overthewire.org/
+```html
+<!-- The password for natas2 is [REDACTED] -->
 ```
 
 ## Screenshot
-![natas1-2](../assets/screenshots/natas01-02.png)
+![Natas 1 HTML comment in DevTools](../assets/screenshots/natas01-02.png)
 
 ## Root Cause & Mitigation
-- **Cause:** [why this vulnerability exists]
-- **Fix:** [how to fix it in a real application]
+- **Cause:** The developer relied on a client-side restriction (blocking right-click) to protect sensitive data, and the password was left in an HTML comment. Client-side checks are not a security control, since users can bypass them with DevTools, keyboard shortcuts, or by disabling JavaScript.
+- **Fix:** Never place secrets in HTML, comments, or JavaScript sent to the browser. Enforce access control on the server. Treat any client-side restriction as a usability feature only, never as protection.
 
 ## References
-- [Related OWASP / CWE entry]
+- [CWE-602: Client-Side Enforcement of Server-Side Security](https://cwe.mitre.org/data/definitions/602.html)
+- [CWE-615: Inclusion of Sensitive Information in Source Code Comments](https://cwe.mitre.org/data/definitions/615.html)
+- [OWASP Top 10 A05:2021 Security Misconfiguration](https://owasp.org/Top10/A05_2021-Security_Misconfiguration/)
 
 ---
 [⬅ Previous](natas00-01.md) · [All levels](../README.md) · [Next ➡](natas02-03.md)
