@@ -1,6 +1,6 @@
 # Natas 2 → 3
 
-- **Vulnerability:** Directory Listing (Information Disclosure)
+- **Vulnerability:** Directory Listing / Information Disclosure (CWE-548), under OWASP A05:2021 Security Misconfiguration.
 - **Difficulty:** Easy
 - **Tools:** Browser, Browser DevTools
 
