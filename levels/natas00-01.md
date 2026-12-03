@@ -21,7 +21,7 @@ curl -u natas0:[REDACTED] http://natas0.natas.labs.overthewire.org/
 ```
 
 ## Screenshot
-![natas0-1](../assets/screenshots/natas00-01.png)
+![natas0-1](../assets/screenshots/natas00-01-page.png)
 
 ## Root Cause & Mitigation
 - **Cause:** [why this vulnerability exists]
