@@ -19,7 +19,7 @@ Inspecting the HTML shows an image loaded from a `/files/` path. Since the page 
 ## Screenshot
 ![Natas 2 directory listing of /files/](../assets/screenshots/natas02-03.png)
 
-![Natas 2 text file contents with credentials redacted](../assets/screenshots/natas02-03-file.png)
+![Natas 2 text file contents with credentials redacted](../assets/screenshots/natas02-03-filee.png)
 
 ## Root Cause & Mitigation
 - **Cause:** Directory listing is enabled on the web server, so anyone can browse a folder's contents. A file containing credentials was also stored in a publicly accessible web directory.
