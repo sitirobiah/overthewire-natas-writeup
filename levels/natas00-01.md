@@ -1,6 +1,5 @@
 # Natas 0 → 1
-
-- **Vulnerability:** Information Disclosure (credentials exposed in client-side HTML comment)
+- **Vulnerability:** Information Disclosure (CWE-615), OWASP A05:2021 Security Misconfiguration
 - **Difficulty:** Easy
 - **Tools:** Browser DevTools
 
