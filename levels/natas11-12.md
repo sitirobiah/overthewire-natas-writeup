@@ -25,7 +25,7 @@ desired plaintext  XOR  key  =  new ciphertext  →  base64-encode  →  new coo
 ## Screenshot
 ![Natas 11 initial encrypted cookie value in DevTools Storage](../assets/screenshots/natas11-12.png)
 
-![Natas 11 CyberChef recipe recovering the XOR key, key redacted](../assets/screenshots/natas11-12-cyberchef.png)
+![Natas 11 CyberChef recipe recovering the XOR key, key redacted](../assets/screenshots/natas11-12-cybercheff.png)
 
 ![Natas 11 access granted with password redacted](../assets/screenshots/natas11-12-result.png)
 
