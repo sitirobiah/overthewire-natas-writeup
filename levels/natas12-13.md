@@ -10,6 +10,7 @@ The level page provides an image upload form. Client-side JavaScript restricts t
 ## Analysis
 The restriction is enforced only in the browser, which means it only prevents selecting a disallowed file through the file picker UI — it does not stop the actual HTTP request from containing anything else. Since the upload request passes through the network as a normal POST request, an intercepting proxy can modify it after the client-side check has already passed. If the server does not independently verify the uploaded file's extension or content type, a file with executable code can be stored and later executed by the server.
 
+`read.php`:
 ```php
 <?php
 echo file_get_contents("/etc/natas_webpass/natas13");
