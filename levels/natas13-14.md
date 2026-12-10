@@ -34,8 +34,6 @@ echo "GIF89a<?php echo file_get_contents('/etc/natas_webpass/natas14'); ?>" > re
 
 ![Natas 13 Burp Suite intercept with filename changed from .jpg to .php](../assets/screenshots/natas13-14-burp.png)
 
-![Natas 13 uploaded script output with password redacted](../assets/screenshots/natas13-14-result.png)
-
 ## Root Cause & Mitigation
 - **Cause:** The application validated uploaded files using only their magic bytes (file signature) and relied on the client to send the correct extension. Checking magic bytes alone cannot distinguish "a GIF" from "a PHP script with a GIF signature prepended", and neither check restricted what the webserver would actually execute from the upload directory.
 - **Fix:** Validate uploads server-side using multiple independent checks: enforce an allow-list of file extensions, verify the MIME type reported by a trusted content-inspection library (not just leading bytes), and reject files containing executable code regardless of their declared type. Store uploaded files outside the web root, or in a directory configured to never execute scripts (e.g. disable PHP execution for the upload folder via web server configuration). Rename uploaded files to a generated identifier and serve them through a controlled handler rather than directly from the filesystem.
