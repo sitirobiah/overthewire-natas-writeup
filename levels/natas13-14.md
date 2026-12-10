@@ -1,4 +1,4 @@
-# Natas 12 → 13
+# Natas 13 → 14
 
 - **Vulnerability:** Unrestricted File Upload via Magic Byte Spoofing, leading to Remote Code Execution (CWE-434, CWE-646), OWASP A04:2021 Insecure Design
 - **Difficulty:** Hard
@@ -12,26 +12,29 @@ Two separate checks protect this upload: a client-side extension check (easily b
 
 `read.php`:
 ```php
-GIF89a<?php
-echo file_get_contents("/etc/natas_webpass/natas13");
-?>
+GIF89a<?php echo file_get_contents('/etc/natas_webpass/natas14'); ?>
 ```
 
 ## Exploitation
 1. Log in with the credentials provided by OverTheWire and open the level page.
-2. Create a file named `read.php` whose very first bytes are the literal string `GIF89a`, immediately followed by a PHP script that reads and outputs the contents of `/etc/natas_webpass/natas13`.
+2. Create the file from the terminal, with `GIF89a` as the literal first bytes, immediately followed by a PHP script that reads and outputs the contents of `/etc/natas_webpass/natas14`:
+
+```bash
+echo "GIF89a<?php echo file_get_contents('/etc/natas_webpass/natas14'); ?>" > read.php
+```
+
 3. Rename the file locally to end in `.jpg` (e.g. `read.php.jpg`) so the browser's client-side check allows it to be selected and submitted.
 4. Start Burp Suite, enable intercept, and submit the upload form through the proxy.
 5. In the intercepted request, edit the filename so the extension is `.php` instead of `.jpg`, then forward the request. The file content (starting with `GIF89a`) passes the server's content check unchanged.
-6. The server stores the file as a `.php` file and returns a link to it. Opening that link causes the server to execute the PHP code. The `GIF89a` text is printed first, followed on the next line by the password for the next level.
+6. The server stores the file as a `.php` file and returns a link to it. Opening that link causes the server to execute the PHP code. The `GIF89a` text is printed first, followed by the password for the next level.
 7. Remove the leading `GIF89a` text from the output before using the remaining string as the password — it is not part of the password itself.
 
 ## Screenshot
-![Natas 12 upload form and read.php source with GIF89a header before upload](../assets/screenshots/natas12-13.png)
+![Natas 13 read.php created in the terminal with a GIF89a header](../assets/screenshots/natas13-14.png)
 
-![Natas 12 Burp Suite intercept with filename changed from .jpg to .php](../assets/screenshots/natas12-13-burp.png)
+![Natas 13 Burp Suite intercept with filename changed from .jpg to .php](../assets/screenshots/natas13-14-burp.png)
 
-![Natas 12 uploaded script output with password redacted](../assets/screenshots/natas12-13-result.png)
+![Natas 13 uploaded script output with password redacted](../assets/screenshots/natas13-14-result.png)
 
 ## Root Cause & Mitigation
 - **Cause:** The application validated uploaded files using only their magic bytes (file signature) and relied on the client to send the correct extension. Checking magic bytes alone cannot distinguish "a GIF" from "a PHP script with a GIF signature prepended", and neither check restricted what the webserver would actually execute from the upload directory.
@@ -43,4 +46,4 @@ echo file_get_contents("/etc/natas_webpass/natas13");
 - [OWASP Top 10 A04:2021 Insecure Design](https://owasp.org/Top10/A04_2021-Insecure_Design/)
 
 ---
-[⬅ Previous](natas11-12.md) · [All levels](../README.md) · [Next ➡](natas13-14.md)
+[⬅ Previous](natas12-13.md) · [All levels](../README.md) · [Next ➡](natas14-15.md)
